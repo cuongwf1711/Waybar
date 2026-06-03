@@ -1,12 +1,11 @@
 #pragma once
 
-#include <fmt/format.h>
-
 #include <string>
 
 #include "ALabel.hpp"
 #include "bar.hpp"
 #include "modules/hyprland/backend.hpp"
+#include "modules/hyprland/language_format.hpp"
 #include "util/json.hpp"
 
 namespace waybar::modules::hyprland {
@@ -23,12 +22,7 @@ class Language : public waybar::ALabel, public EventHandler {
 
   void initLanguage();
 
-  struct Layout {
-    std::string full_name;
-    std::string short_name;
-    std::string variant;
-    std::string short_description;
-  };
+  using Layout = LanguageLayout;
 
   static auto getLayout(const std::string&) -> Layout;
 
@@ -37,6 +31,7 @@ class Language : public waybar::ALabel, public EventHandler {
   util::JsonParser parser_;
 
   Layout layout_;
+  std::string tooltip_format_;
 
   IPC& m_ipc;
 };
